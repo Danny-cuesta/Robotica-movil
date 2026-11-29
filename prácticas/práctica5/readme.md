@@ -15,7 +15,7 @@ El objetivo de esta práctica es desarrollar un algoritmo de navegación que per
 
 <img width="772" height="394" alt="upscalemedia-transformed" src="https://github.com/user-attachments/assets/b4a9ce7e-947c-4358-9f0e-e0bf0a993edd" />  
 
-Poco a poco va descubriendo más del mapa a medida de los que va detectando por los sensores del láser.
+Poco a poco va descubriendo más del mapa a medida que va detectando por los sensores del láser.
 
 
 ## DETALLES DEL CÓDIGO
