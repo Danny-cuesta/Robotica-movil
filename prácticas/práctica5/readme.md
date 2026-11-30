@@ -28,13 +28,13 @@ Primero debemos crear un mapa vacío el cual iremos rellenando poco a poco despu
 
 Ahora leeremos los valores del láser del robot y los guardaremos en una variable y de ahí obtenermos las distancias, el número de distancias y los ángulos. También tenemos que tener en cuenta la pose del robot (con HAL.getOdom()) que pide al robot dónde está y hacia dónde mira en ese momento.
 
-### 2- ACTUALIZACIÓN DEL MAPA
+### 3- ACTUALIZACIÓN DEL MAPA
 
 Después **recorremos cada rayo del láser para averiguar hacia dónde apunta, calcular dónde choca y marcar en el mapa lo que hay por el camino**.
 
-### 3- EXPLORACIÓN Y MOVIMIENTO
+### 4- EXPLORACIÓN Y MOVIMIENTO
 
-### 4- VISUALIZACIÓN 
+### 5- VISUALIZACIÓN 
 
 
 ## PROBLEMAS ENCONTRADOS
