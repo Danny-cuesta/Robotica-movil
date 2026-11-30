@@ -20,6 +20,8 @@ Poco a poco va descubriendo más del mapa a medida que va detectando por los sen
 
 ## DETALLES DEL CÓDIGO
 
+Primero debemos guardar todo lo que detecta el láser del robot en una variable y de ahí obtenermos las distancias, el número de distancias y los ángulos. Después recorremos cada rayo del láser para
+
 ## PROBLEMAS ENCONTRADOS
 
 ## VIDEOS
