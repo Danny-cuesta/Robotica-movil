@@ -20,7 +20,7 @@ Poco a poco va descubriendo más del mapa a medida que va detectando por los sen
 
 ## DETALLES DEL CÓDIGO
 
-Primero debemos crear un mapa vacía el cual iremos rellenando poco a poco después. Más tarde, guardamos todo lo que detecta el láser del robot en una variable y de ahí obtenermos las distancias, el número de distancias y los ángulos. Después recorremos cada rayo del láser para
+Primero debemos crear un mapa vacío el cual iremos rellenando poco a poco después. Más tarde, guardamos todo lo que detecta el láser del robot en una variable y de ahí obtenermos las distancias, el número de distancias y los ángulos. Después recorremos cada rayo del láser para
 
 ## PROBLEMAS ENCONTRADOS
 
