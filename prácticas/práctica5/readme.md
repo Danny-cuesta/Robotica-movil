@@ -21,7 +21,7 @@ Poco a poco va descubriendo más del mapa a medida que va detectando por los sen
 ## DETALLES DEL CÓDIGO
 
 ### FUNCIONES AUXILIARES
-**-REGLA DE BAYES:**  
+**-Función que calcula la REGLA DE BAYES (aplicada a este caso):**  
 Partimos de **P(A|B) = P(B|A) · P(A) / P(B)**, siendo:  
 · P(A) (prior)       --->    Lo que se creía de la casilla antes de la lectura.  
 · P(A|B) (posterior) ---> 	 Lo que se cree después de la lectura.  
