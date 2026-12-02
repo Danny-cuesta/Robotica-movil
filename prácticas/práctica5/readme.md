@@ -34,6 +34,10 @@ P(B|¬A)·P(¬A): Probabilidad de que la casilla esté libre y el láser dé esa
 Ahora sustituimos esa expresión en la regla general --> **P(A|B) = P(B|A) · P(A)  /  P(B|A)·P(A) + P(B|¬A)·P(¬A)**.
 
 
+**-Función que indica las casillas que atraviesan el rayo**
+El rayo sale del robot y termina en el punto donde chocó. Para marcar como libre todo lo que hay entre medias, necesitamos la lista de casillas por las que pasa, ese es el objetivo de esta función.
+
+
 ### 1- INICIALIZACIÓN
 
 Primero debemos crear un mapa vacío el cual iremos rellenando poco a poco después.
