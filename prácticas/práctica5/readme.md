@@ -27,11 +27,11 @@ Partimos de **P(A|B) = P(B|A) · P(A) / P(B)**, siendo:
 · P(A|B) (posterior) ---> 	 Lo que se cree después de la lectura.  
 · B (la evidencia)   --->    La lectura del láser.  
 
-Al principio P(B) lo desconocemos, pero se puede calcular con la probabilidad total --> P(B) = P(B|A)·P(A) + P(B|¬A)·P(¬A)
+Al principio P(B) lo desconocemos, pero se puede calcular con la probabilidad total --> P(B) = P(B|A)·P(A)  +  P(B|¬A)·P(¬A)
 P(B|A)·P(A): Probabilidad de que la casilla esté ocupada y el láser dé esa lectura.  
 P(B|¬A)·P(¬A): Probabilidad de que la casilla esté libre y el láser dé esa lectura.  
 
-Ahora sustituimos esa expresión en la regla general --> **P(A|B) = P(B|A) · P(A) / P(B|A)·P(A) + P(B|¬A)·P(¬A)**.
+Ahora sustituimos esa expresión en la regla general --> **P(A|B) = P(B|A) · P(A)  /  P(B|A)·P(A) + P(B|¬A)·P(¬A)**.
 
 
 ### 1- INICIALIZACIÓN
