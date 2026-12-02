@@ -23,8 +23,8 @@ Poco a poco va descubriendo más del mapa a medida que va detectando por los sen
 ### FUNCIONES AUXILIARES
 **-Regla de BAYES:**  
 Partimos de **P(A|B) = P(B|A) · P(A) / P(B)**, siendo:  
-· P(A) (prior)       --->    Lo que creías de la casilla antes de la lectura.  
-· P(A|B) (posterior) ---> 	 Lo que crees después de la lectura.  
+· P(A) (prior)       --->    Lo que se creía de la casilla antes de la lectura.  
+· P(A|B) (posterior) ---> 	 Lo que se cree después de la lectura.  
 · B (la evidencia)   --->    La lectura del láser.  
 
 
