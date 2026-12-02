@@ -20,6 +20,14 @@ Poco a poco va descubriendo más del mapa a medida que va detectando por los sen
 
 ## DETALLES DEL CÓDIGO
 
+### FUNCIONES AUXILIARES
+**-Regla de BAYES:**  
+Partimos de P(A|B) = P(B|A) · P(A) / P(B), siendo:  
+P(A) (prior)       --->  p	       Lo que creías de la casilla antes de la lectura  
+P(A|B) (posterior) --->  p_nueva	 Lo que crees después de la lectura  
+B (la evidencia)   --->  p_l	     La lectura del láser  
+
+
 ### 1- INICIALIZACIÓN
 
 Primero debemos crear un mapa vacío el cual iremos rellenando poco a poco después.
