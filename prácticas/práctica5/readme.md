@@ -57,6 +57,7 @@ Después **recorremos cada rayo del láser para averiguar hacia dónde apunta, c
 
 ### 5- VISUALIZACIÓN 
 
+Debemos convertir el mapa de probabilidades en un mapa en blanco y negro (0: negro y 255: blanco, contando valores intermedios), para poder monstrarlo por pantalla.
 
 ## PROBLEMAS ENCONTRADOS
 
