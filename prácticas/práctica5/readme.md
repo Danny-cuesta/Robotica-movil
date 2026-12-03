@@ -51,7 +51,7 @@ Ahora leeremos los valores del láser del robot y los guardaremos en una variabl
 
 ### 3- ACTUALIZACIÓN DEL MAPA
 
-Después **recorremos cada rayo del láser para averiguar hacia dónde apunta, calcular dónde choca y marcar en el mapa lo que hay por el camino** para luego calcular su probabilidad e ir actualizándola con Bayes.
+Después **recorremos cada rayo del láser para averiguar hacia dónde apunta, calcular dónde choca y marcar en el mapa lo que hay por el camino** para luego calcular su probabilidad e ir actualizándola con Bayes en función de si la casilla está ocupada o no.
 
 ### 4- EXPLORACIÓN Y MOVIMIENTO
 
