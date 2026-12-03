@@ -62,3 +62,9 @@ Debemos convertir el mapa de probabilidades en un mapa en blanco y negro (0: neg
 ## PROBLEMAS ENCONTRADOS
 
 ## VIDEOS
+
+https://github.com/user-attachments/assets/fce5c577-acaa-4bcd-bf77-27b2b619eb7a
+
+En esta prueba vemos algunas complicaciones, el robot al principio se mueve continuamente para alante y para atrás, por lo que no es un movimiento aleatorio como tal. Por otro lado, no realiza un escaneo limpio, pero detecta los bordes de la sala.
+
+
