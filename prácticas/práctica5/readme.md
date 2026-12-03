@@ -13,7 +13,7 @@ El objetivo de esta práctica es desarrollar un algoritmo de navegación que per
 5- Se repite este proceso muchas veces y el mapa se va completando. 
 
 
-<img width="772" height="394" alt="upscalemedia-transformed" src="https://github.com/user-attachments/assets/b4a9ce7e-947c-4358-9f0e-e0bf0a993edd" />  
+<img width="672" height="294" alt="upscalemedia-transformed" src="https://github.com/user-attachments/assets/b4a9ce7e-947c-4358-9f0e-e0bf0a993edd" />  
 
 Poco a poco va descubriendo más del mapa a medida que va detectando por los sensores del láser.
 
