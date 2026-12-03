@@ -84,3 +84,10 @@ Ahora probamos en el mundo *Wharehouse Low noise*, en distintas partes de la sal
 
 https://github.com/user-attachments/assets/d0e5e9ea-ef2c-4cf1-afed-55e75513436d
 
+
+https://github.com/user-attachments/assets/1cf20d4e-9bdd-4136-97da-4ec2f4411301
+
+Como en el primero, en este video podemos ver que detecta los muros y los obstáculos en negro y las casillas por las que va pasando en blanco/gris.
+
+Por lo general, cuando lleva ya un tiempo explorando y escaneando, se queda pillado, por ello a veces hemos tenido que trasladarlo para ayudarlo a salir.
+
