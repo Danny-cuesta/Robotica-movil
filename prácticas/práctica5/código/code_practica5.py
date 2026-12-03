@@ -6,8 +6,8 @@ import math
 
 
 #--PARÁMETROS
-P_OC = 0.7 #--> Probabilidad de que la casilla esté ocupada (el rayo choca)
-P_FREE = 0.4 #--> Misma probabilidad pero orientada a las casillas libres
+P_OC = 0.84 #--> Probabilidad de que la casilla esté ocupada (el rayo choca)
+P_FREE = 0.45 #--> Misma probabilidad pero orientada a las casillas libres
 P_MIN, P_MAX = 0.05, 0.95 #--> Límites de las probabilidades para que no sean tan seguras
 MAX_RANGE = 10.0 #--> Alcance máximo del laser
 
@@ -69,7 +69,6 @@ def casillas_tocadas(x0, y0, x1, y1): #--> (x0, y0) es el punto de inicio y (x1,
         #  Variable que decide si hay que moverse y en qué eje
         e2 = 2 * error
 
-        # * ENTENDER ESTO *
         if e2 > -dy:
             error -= dy
             x0 += sx #--> Actualizar coordenada x
@@ -119,8 +118,8 @@ while True:
 
     #--Pasar las coordenadas DEL ROBOT a rejilla
     #  --> Lo necesitamos porque el mapa es una MATRIZ
-    cx, cy = WebGUI.world_to_pixel(x, y)
-    cx, cy = int(cx), int(cy) #--> Convertimos a enteros
+    punto_inicial = WebGUI.poseToMap(x, y, 0)
+    cx, cy = int(punto_inicial[0]), int(punto_inicial[1]) #--> Convertimos a enteros
 
  
     #-------------------ACTUALIZACIÓN DEL MAPA-----------------------
@@ -154,14 +153,14 @@ while True:
         py = y + d * math.sin(angulo_global)
  
         #--Punto final del rayo (metros) y su casilla
-        fx, fy = WebGUI.world_to_pixel(px, py) #--> Lo pasamos a la rejilla
-        fx, fy = int(fx), int(fy) #--> En entero
+        punto_final = WebGUI.poseToMap(px, py, 0) #--> Lo pasamos a la rejilla
+        fx, fy = int(punto_final[0]), int(punto_final[1]) #--> En entero
 
         #--Calculamos las celdas intermedias que han tocado el rayo
         celdas = casillas_tocadas(cx, cy, fx, fy)
 
         #--Calculamos la probabilidad
-        for (u, v) in celdas[:-1]: #--> Recorre todos los elementos menos el último, porque es el final
+        for (u, v) in celdas[:-3]: #--> Recorre todos los elementos menos el último, porque es el final
 
             if dentroMapa(u, v): #--> Si son válidas...
 
@@ -179,24 +178,26 @@ while True:
     #-------------------MOVIMIENTO----------------------
 
 
-    #--Apuntar justo al frente del robot
-    centro = n // 2 #--> Realiza la división entera del número de rayos, calcula la mitad
-
-
-    # * ENTENDER ESTO *
-    frente = []
+    #--Lista donde se guardarán los rayos que cuentan como "a delante"
+    frente = [] 
+    
+    #--Recorrer los 360 rayos con su índice
     for i, dd in enumerate(distances):
-        a = ang_min + i * (ang_max - ang_min) / (n - 1)
-        a = math.atan2(math.sin(a), math.cos(a))     # lo lleva al rango [-π, π]
-        if abs(a) < math.radians(30):                # a menos de 30° del frente
+        a = ang_min + i * (ang_max - ang_min) / (n - 1) #--> Actualizamos el ángulo
+        a = math.atan2(math.sin(a), math.cos(a)) #--> Normalizar para que el ángulo quede en el rango de -pi y pi
+
+        #--Comprobar si cada rayo se mantiene en el frente (va recto el robot)
+        #  --> Mas allá de 30º desde el centro ya no cuenta como frente
+        if abs(a) < math.radians(30):
             frente.append(dd)
+         
 
-
-    if frente and min(frente) < 1.0: #--> Hay algo a menos de un metro
+    #--Si hay algo a menos de un metro girar, si no, continuar recto
+    if frente and min(frente) < 1.0: 
         HAL.setV(0.0)
         HAL.setW(0.5) #--> GIRAR
     else:
-        HAL.setV(0.5)
+        HAL.setV(1.5)
         HAL.setW(0.0)
 
 
@@ -206,4 +207,5 @@ while True:
     imagen_mapa = (255 * (1 - mapa)).astype(np.uint8)
     WebGUI.setUserMap(imagen_mapa) #--> Mostrar por pantalla
 
-      
+
+    
