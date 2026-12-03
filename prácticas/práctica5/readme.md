@@ -67,7 +67,6 @@ Para que el robot se mueva primero recorremos cada rayo de nuevo y normalizamos 
 
 Debemos convertir el mapa de probabilidades en un mapa en blanco y negro (0: negro y 255: blanco, contando valores intermedios), para poder monstrarlo por pantalla.
 
-## PROBLEMAS ENCONTRADOS
 
 ## VIDEOS
 
