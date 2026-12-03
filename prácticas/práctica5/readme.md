@@ -44,10 +44,11 @@ El rayo sale del robot y termina en el punto donde chocó. Para marcar como libr
 ### 1- INICIALIZACIÓN
 
 Primero definimos parámnetros necesarios:  
--Probabilidad por defecto que tiene una casilla en ser ocupada y en estar libre.  
--Los límites de dichas probabilidades (no son totalmente seguras).  
--El alcance máximo del laser.  
--Las dimensiones del mapa.  
+  -Probabilidad por defecto que tiene una casilla en ser ocupada y en estar libre.  
+  -Los límites de dichas probabilidades (no son totalmente seguras).  
+  -El alcance máximo del laser.  
+  -Las dimensiones del mapa.  
+
 Después también creamos un mapa vacío con, por defecto, el 50% de probabilidad en todas las casillas, y lo iremos rellenando poco a poco.
 
 ### 2- TOMA DE DATOS
