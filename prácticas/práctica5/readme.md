@@ -55,7 +55,7 @@ Después **recorremos cada rayo del láser para averiguar hacia dónde apunta, c
 
 ### 4- EXPLORACIÓN Y MOVIMIENTO
 
-Para que el robot se mueva primero recorremos en cada rayo de nuevo y normalizamos los ángulos, depués vamos a guardar los rayos que marquen el *frente del robot*, es decir, los rayos que van justo para a delante, para luego comprobar si hay algún obstáculo a menos de 1 metro, en ese caso girar, en caso contario, seguir recto.
+Para que el robot se mueva primero recorremos cada rayo de nuevo y normalizamos los ángulos, depués vamos a guardar los rayos que marquen el *frente del robot*, es decir, los rayos que van justo para a delante, para luego comprobar si hay algún obstáculo a menos de 1 metro, en ese caso girar, en caso contario, seguir recto.
 
 ### 5- VISUALIZACIÓN 
 
