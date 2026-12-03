@@ -32,22 +32,22 @@ P(B|A)·P(A): Probabilidad de que la casilla esté ocupada y el láser dé esa l
 P(B|¬A)·P(¬A): Probabilidad de que la casilla esté libre y el láser dé esa lectura.  
 
 Ahora sustituimos esa expresión en la regla general --> **P(A|B) = P(B|A) · P(A)  /  P(B|A)·P(A) + P(B|¬A)·P(¬A)**.
-
+ 
 
 **-Función que CALCULA LAS CASILLAS QUE ATRAVIESAN EL RAYO**
 El rayo sale del robot y termina en el punto donde chocó. Para marcar como libre todo lo que hay entre medias, necesitamos la lista de casillas por las que pasa, ese es el objetivo de esta función.
-
+ 
 
 **-Función que COMPRUEBA SI LA CASILLA POR LA QUE VA A PASAR EL ROBOT ESTÁ DENTRO DEL MAPA**
 
 
 ### 1- INICIALIZACIÓN
 
-Primero definimos parámnetros necesarios:  
-  -Probabilidad por defecto que tiene una casilla en ser ocupada y en estar libre.  
-  -Los límites de dichas probabilidades (no son totalmente seguras).  
-  -El alcance máximo del laser.  
-  -Las dimensiones del mapa.  
+Primero definimos parámetros necesarios:  
+**-Probabilidad por defecto que tiene una casilla en ser ocupada y en estar libre.  
+-Los límites de dichas probabilidades (no son totalmente seguras).  
+-El alcance máximo del laser.  
+-Las dimensiones del mapa.**
 
 Después también creamos un mapa vacío con, por defecto, el 50% de probabilidad en todas las casillas, y lo iremos rellenando poco a poco.
 
