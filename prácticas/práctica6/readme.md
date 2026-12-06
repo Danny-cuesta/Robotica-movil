@@ -6,7 +6,7 @@ El objetivo de este ejercicio es desarrollar un algoritmo de localización basad
 
 ## DETALLES DEL ALGORITMO
 
-El filtro de partículas que representará la incertidumbre con una nube de hipótesis, las partículas, **cada partícula será la posible pose del robot**. Si la nube se concentra alrededor de la posición real, el algoritmo funciona.
+El filtro de partículas representará la incertidumbre con una nube de hipótesis, las partículas, **cada partícula será la posible pose del robot**. Si la nube se concentra alrededor de la posición real, el algoritmo funciona.
 
 
 ## DETALLES DEL CÓDIGO
