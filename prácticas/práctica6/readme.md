@@ -16,15 +16,23 @@ Este algoritmo es adaptativo porque a diferencia del MonteCarlo básico, en vez 
 
 ## PARTES DEL CÓDIGO
 
-### 1- INICIALIZACIÓN 
+### FUERA DEL BUCLE PRINCIPAL
+
+**Cargar el mapa e inicialización de partículas**
+
+### DENTRO DEL BUCLE PRINCIPAL
+
+### 1- LEER SENSORES Y ACTUALIZAR MOVIMIENTO
 
 ### 2- PREDICCIÓN
 
 ### 3- CORRECCIÓN
 
-### 4- REMUESTREO
+### 4- REMUESTREO + ajuste adaptativo
 
 ### 5- ESTIMACIÓN DE LA POSICIÓN
+
+### 6- VISUALIZACIÓN EN LA INTERFAZ
 
 
 ## PROBLEMAS ENCONTRADOS
