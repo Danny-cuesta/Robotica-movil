@@ -16,11 +16,11 @@ Este algoritmo es adaptativo porque a diferencia del MonteCarlo básico, en vez 
 
 ## PARTES DEL CÓDIGO
 
-### FUERA DEL BUCLE PRINCIPAL
+### FUERA DEL BUCLE PRINCIPAL ...
 
 **Cargar el mapa e inicialización de partículas**
 
-### DENTRO DEL BUCLE PRINCIPAL
+### DENTRO DEL BUCLE PRINCIPAL ...
 
 ### 1- LEER SENSORES Y ACTUALIZAR MOVIMIENTO
 
