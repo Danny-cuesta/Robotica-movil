@@ -6,7 +6,7 @@ El objetivo de este ejercicio es desarrollar un algoritmo de localización basad
 
 ## DETALLES DEL ALGORITMO
 
-El filtro de partículas representará la incertidumbre con una nube de hipótesis, las partículas, **cada partícula será la posible posición del robot**. Si la nube se concentra alrededor de la posición real, el algoritmo funciona.
+El filtro de partículas representará la incertidumbre con una **nube de hipótesis donde cada partícula será la posible posición del robot**. Si la nube se concentra alrededor de la posición real, el algoritmo funciona.
 
 Este algoritmo es adaptativo porque a diferencia del MonteCarlo básico, en vez de usar siempre el mismo número de partículas, lo ajustamos según la incertidumbre:
  - Al principio, cuando no sabemos dónde está, necesitamos muchas partículas para cubrir todo el mapa.  
