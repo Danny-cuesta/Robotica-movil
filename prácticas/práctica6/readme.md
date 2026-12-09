@@ -16,9 +16,12 @@ Este algoritmo es adaptativo porque a diferencia del MonteCarlo básico, en vez 
 
 ## PARTES DEL CÓDIGO
 
+
 ### FUERA DEL BUCLE PRINCIPAL ...
 
-**Cargar el mapa e inicialización de partículas** (crear una nube inicial de partículas, una hipótesis antes de usar ningún sensor).
+**Cargar el mapa e inicialización de partículas** (crear una nube inicial de partículas, una hipótesis antes de usar ningún sensor).  
+Cada pixel en el mapa tiene un valor en función de si la casilla está ocupada o no (0 - 255, siendo 255 una casilla libre).
+
 
 ### DENTRO DEL BUCLE PRINCIPAL ...
 
