@@ -32,9 +32,9 @@ También debemos pasar las coordenadas de cada casilla de pixel a metros.
 
 ### DENTRO DEL BUCLE PRINCIPAL ...
 
-### 1- LEER SENSORES Y ACTUALIZAR MOVIMIENTO
+### 1- LEER SENSORES
 
-### 2- PREDICCIÓN
+### 2- PREDICCIÓN (actualizar movimiento)
 
 ### 3- CORRECCIÓN
 
