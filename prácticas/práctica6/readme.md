@@ -34,7 +34,13 @@ También debemos pasar las coordenadas de cada casilla de pixel a metros.
 
 ### 1- LEER SENSORES
 
-### 2- PREDICCIÓN (actualizar movimiento)
+Simplemente guardamos el laser del robot y la posición respecto desde donde arrancó (sus coordenadas y su orientación).
+
+### 2- PREDICCIÓN, ODOMETRÍA (actualizar movimiento)
+
+Debemos calcular el movimiento aproximado que realiza el robot, tenemos que mover la nube de partículas hacia donde se estima que se encuentra.
+
+Después de este paso, la nube se mueve con el robot, pero no sabe si se está acercando o alejando de la realidad.
 
 ### 3- CORRECCIÓN
 
