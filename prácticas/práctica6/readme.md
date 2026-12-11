@@ -48,7 +48,7 @@ Después de este paso, la nube se mueve con el robot, pero no sabe si se está a
 ### 3- CORRECCIÓN
 
 En este paso, cada partícula se pregunta: "si el robot estuviera aquí, ¿qué mediría el láser?".  
-Se calcula trazando rayos sobre el mapa desde la pose de la partícula y se compara con la medida real.
+Se calcula trazando rayos sobre el mapa desde la pose de la partícula y **se compara con la medida real**.
 
 ### 4- REMUESTREO + ajuste adaptativo
 
