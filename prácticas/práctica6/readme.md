@@ -29,6 +29,8 @@ Cada pixel en el mapa tiene un valor en función de si la casilla está ocupada 
 Para crear la nube inicial de partículas (por ejemplo de 2000 para empezar), debemos llenar una matriz 2000X3, donde esas 3 columnas representan las coordenadas de la casilla (libre) y el ángulo, la dirección hacia la que apunta el robot --> **(x, y, angle)**.  
 También debemos pasar las coordenadas de cada casilla de pixel a metros.
 
+Por otro lado, guardaremos la posición inicial del robot (la anterior) para actualizarla más tarde (necesario para la odometría).
+
 
 ### DENTRO DEL BUCLE PRINCIPAL ...
 
@@ -38,7 +40,8 @@ Simplemente guardamos el laser del robot y la posición respecto desde donde arr
 
 ### 2- PREDICCIÓN, ODOMETRÍA (actualizar movimiento)
 
-Debemos calcular el movimiento aproximado que realiza el robot, tenemos que mover la nube de partículas hacia donde se estima que se encuentra.
+Debemos calcular el movimiento aproximado que realiza el robot, tenemos que mover la nube de partículas hacia donde se estima que se encuentra.  
+Primero hallaremos la diferencia entre la pose actual y la anterior.
 
 Después de este paso, la nube se mueve con el robot, pero no sabe si se está acercando o alejando de la realidad.
 
