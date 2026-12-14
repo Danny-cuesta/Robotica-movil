@@ -21,7 +21,7 @@ Observamos que si la nube de partículas se concentra en una zona en concreto, e
 ## PARTES DEL CÓDIGO
 
 
-### FUERA DEL BUCLE PRINCIPAL ...
+### • FUERA DEL BUCLE PRINCIPAL ...
 
 **Cargar el mapa e inicialización de partículas** (crear una nube inicial de partículas, una hipótesis antes de usar ningún sensor).  
 Cada pixel en el mapa tiene un valor en función de si la casilla está ocupada o no (0 - 1, siendo 0 una casilla ocupada, y 1 una libre).
@@ -32,7 +32,7 @@ También debemos pasar las coordenadas de cada casilla de pixel a metros.
 Por otro lado, guardaremos la posición inicial del robot, la anterior para actualizarla más tarde (necesario para la odometría).
 
 
-### DENTRO DEL BUCLE PRINCIPAL ...
+### • DENTRO DEL BUCLE PRINCIPAL ...
 
 ### 1- LEER SENSORES
 
