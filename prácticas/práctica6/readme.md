@@ -41,7 +41,7 @@ Simplemente guardamos el laser del robot y la posición respecto desde donde arr
 ### 2- PREDICCIÓN, ODOMETRÍA (actualizar movimiento)
 
 Debemos calcular el movimiento aproximado que realiza el robot, tenemos que mover la nube de partículas hacia donde se estima que se encuentra.  
-Primero hallaremos la diferencia entre la pose actual y la anterior.
+Primero hallaremos la diferencia entre la pose actual y la anterior, para **calcular la distancia que el robot ha hecho**, aunque no sepamos donde estaba antes ni donde está ahora. Esa mismo diferencia debemos aplicarla a cada partícula de la matriz para que se mueva exactamente lo mismo que el robot.
 
 Después de este paso, la nube se mueve con el robot, pero no sabe si se está acercando o alejando de la realidad.
 
