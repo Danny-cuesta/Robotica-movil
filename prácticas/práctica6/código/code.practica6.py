@@ -6,9 +6,16 @@ import math
 
 
 #--PARÁMETROS NECESARIOS
+
 #--Definir número máximo y mínimo de partículas para crear la nube
 N_MAX = 2000
 N_MIN = 200
+
+#--Para el ruido o un posible error o desviación
+SIGMA_GIRO = 0.02 #--> Desviación típica del ruido en cada giro
+SIGMA_AVANCE = 0.02 #--> Desviación típica del ruido en la distancia
+
+UMBRAL_AVANCE = 0.01 #--> Distancia mínima (1 cm) que tiene que haberse movido el robot para que nos fiemos de la dirección en la que se movió
 
 
 #--CARGAR MAPA
@@ -52,8 +59,16 @@ for i in range(N_MAX):
 pose_anterior = HAL.getOdom() #--> Guardar posición anterior del robot para luego poder actualizarla
 
 
+#_________________________________________________________________________
 
-#-------------------------------------------------------------------------
+
+#--Función para normalizar el ángulo
+def normalizar(angulo):
+    return (angulo + np.pi) % (2 * np.pi) - np.pi
+        #--> Lleva un ángulo al rango [-pi, pi]
+
+
+#_________________________________________________________________________
 
 
 
@@ -71,8 +86,52 @@ while True:
 
     #--Calcular el movimiento estimado del robot:
     #  Debemos calcular la diferencia entre la pose actual y la anterior
+    #  para comprobar lo que ha avanzado
     diferencia_x = pose.x - pose_anterior.x
     diferencia_y = pose.y - pose_anterior.y
+
+    # ** A tener en cuenta **
+    # --> avance: Distancia recorrida
+    # --> giro1: Girar hasta apuntar hacia el destino (cuánto gira antes de avanzar)
+    # --> giro2: Girar lo que falte hasta el ángulo final (orientación final)
+
+    #--Calcular la distancia recorrida (mediante Pitágoras)
+    #  --> R = raiz cuadrada de diferencia_x² + diferencia_y²
+    avance = np.sqrt(diferencia_x**2 + diferencia_y**2)
+
+    #--Comprobar si el avance del robot supera la distancia mínima que tiene que haberse movido para que nos fiemos de su dirección 
+    if avance > UMBRAL_AVANCE:
+        giro1 = normalizar(np.arctan2(diferencia_y, diferencia_x) - pose_anterior.yaw)
+            # --> dirección hacia el destino − hacia dónde miraba
+    else:
+        giro1 = 0.0 #--> NO hay dirección hacia la que ponerse porque no se ha desplazado
+    
+    giro2 = normalizar((pose.yaw - pose_anterior.yaw) - giro1)
+        # --> giro total - giro1
+
+    #--Ahora debemos aplicársela a cada partícula para que se mueva lo mismo que el robot
+    for i in range(len(particulas)):
+        
+        #particulas[i, 0] += diferencia_x
+        #particulas[i, 1] += diferencia_y
+        
+
+        # * ENTENDER ESTO *
+
+        # Giro inicial
+        angulo = particulas[i, 2] + giro1 + np.random.normal(0, SIGMA_GIRO)
+
+        # Avance en la dirección en la que mira
+        d = avance + np.random.normal(0, SIGMA_AVANCE)
+        particulas[i, 0] += d * np.cos(angulo)
+        particulas[i, 1] += d * np.sin(angulo)
+
+        # Giro final
+        particulas[i, 2] = normalizar(angulo + giro2 + np.random.normal(0, SIGMA_GIRO))
+
+
+
+    pose_anterior = pose #--> Actualizar la pose anterior
 
 
 
@@ -87,5 +146,4 @@ while True:
     #--------------------VISUALIZACIÓN---------------------
 
     #WebGUI.showParticles(particulas) #--> Muestra la nube de partículas en la interfaz
-
 
