@@ -132,6 +132,8 @@ while True:
     #----------------------CORRECCIÓN------------------------
 
 
+    # * DEBEMOS PONER PESO A LAS PARTÍCULAS *
+
 
     #--------------ESTIMACIÓN DE LA POSICIÓN---------------------
 
