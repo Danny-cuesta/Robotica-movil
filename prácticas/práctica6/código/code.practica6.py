@@ -110,29 +110,23 @@ while True:
         # --> giro total - giro1
 
     #--Ahora debemos aplicársela a cada partícula para que se mueva lo mismo que el robot
-    for i in range(len(particulas)):
-        
-        #particulas[i, 0] += diferencia_x
-        #particulas[i, 1] += diferencia_y
-        
+    for i in range(len(particulas)):    
 
-        # * ENTENDER ESTO *
-
-        # Giro inicial
+        #--Giro inicial
         angulo = particulas[i, 2] + giro1 + np.random.normal(0, SIGMA_GIRO)
+        #--> A dónde miran las partículas antes de moverse mas una pequeña desviación aleatoria porque no sabemos al 100% el movimiento del robot, la odometría no es exacta
 
-        # Avance en la dirección en la que mira
-        d = avance + np.random.normal(0, SIGMA_AVANCE)
+        #--Avance en la dirección en la que mira
+        d = avance + np.random.normal(0, SIGMA_AVANCE) #--> Distancia que avanza esa partícula + su error
+        #  Ahora definimos el movimiento en los ejes de cada partícula
         particulas[i, 0] += d * np.cos(angulo)
         particulas[i, 1] += d * np.sin(angulo)
 
-        # Giro final
-        particulas[i, 2] = normalizar(angulo + giro2 + np.random.normal(0, SIGMA_GIRO))
-
+        #--Giro final
+        particulas[i, 2] = normalizar(angulo + giro2 + np.random.normal(0, SIGMA_GIRO)) #--> Se guarda el giro realmente usando el giro total del robot y el ángulo calculado previamente
 
 
     pose_anterior = pose #--> Actualizar la pose anterior
-
 
 
     #----------------------CORRECCIÓN------------------------
@@ -146,4 +140,5 @@ while True:
     #--------------------VISUALIZACIÓN---------------------
 
     #WebGUI.showParticles(particulas) #--> Muestra la nube de partículas en la interfaz
+
 
