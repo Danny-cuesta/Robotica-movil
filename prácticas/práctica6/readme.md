@@ -45,7 +45,7 @@ Primero hallaremos la diferencia entre la pose actual y la anterior, para **calc
 
 Después de este paso, la nube se mueve con el robot, pero no sabe si se está acercando o alejando de la realidad.
 
-<img width="445" height="217" alt="odometriaSinCorrelacion" src="https://github.com/user-attachments/assets/a46c285d-6643-4948-a481-2c5fe8340511" />
+<img width="425" height="217" alt="odometriaSinCorrelacion" src="https://github.com/user-attachments/assets/a46c285d-6643-4948-a481-2c5fe8340511" />
 
 Observamos la nube de partículas inicial (con aprox 400), pero se sale del mapa, eso es lo que arreglará la correlación.
 
