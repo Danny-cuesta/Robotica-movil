@@ -50,6 +50,8 @@ Después de este paso, la nube se mueve con el robot, pero no sabe si se está a
 En este paso, cada partícula se pregunta: "si el robot estuviera aquí, ¿qué mediría el láser?".  
 Se calcula trazando rayos sobre el mapa desde la pose de la partícula y **se compara con la medida real**.
 
+Debemos ponerle **PESO a cada partícula en función de donde es más probable que se encuentre el robot**, convertiremos el error de cada partícula en un número que sea alto si encaja bien y bajo si encaja mal.
+
 ### 4- REMUESTREO + ajuste adaptativo
 
 ### 5- ESTIMACIÓN DE LA POSICIÓN
