@@ -59,9 +59,17 @@ Debemos ponerle **PESO a cada partícula en función de donde es más probable q
 
 ### 4- REMUESTREO + ajuste adaptativo
 
+Con los pesos ya calculados, generamos un conjunto nuevo de partículas escogiendo las antiguas en proporción a su peso, y a cada copia le añadimos un poco de ruido para que no queden idénticas.
+
+Depués, en la **parte adaptativa**, decidimos cuántas partículas conservar según la incertidumbre: muchas al principio y menos cuando la nube ya se ha concentrado, siempre entre N_MIN y N_MAX.
+
 ### 5- ESTIMACIÓN DE LA POSICIÓN
 
+Debemos resumir el conjunto de partículas más probables de la nube, en una sola pose posible, que será la estimación de la posición del robot.
+
 ### 6- VISUALIZACIÓN EN LA INTERFAZ
+
+Simplemente añadimos el comando necesario para que se pueda ver la nube de partículas en el mapa de la interfaz.
 
 
 ## PROBLEMAS ENCONTRADOS
