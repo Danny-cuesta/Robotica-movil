@@ -13,7 +13,7 @@ Este algoritmo es adaptativo porque a diferencia del MonteCarlo básico, en vez 
  - Cuando la nube converge, necesitamos pocas partículas, lo que ahorra cómputo y permite ir en tiempo real.  
  - Si la incertidumbre vuelve a crecer (el robot se pierde), el número debe aumentar de nuevo.
 
-<img width="560" height="420" alt="montecarloLaserLoc" src="https://github.com/user-attachments/assets/2377078e-54c5-4ee2-99d9-a4ac2c774207" />
+<img width="560" height="420" alt="montecarloLaserLoc" src="https://github.com/user-attachments/assets/2377078e-54c5-4ee2-99d9-a4ac2c774207" />  
 
 Observamos que si la nube de partículas se concentra en una zona en concreto, esa zona tiene bastante más probabilidad de ser en la que se encuentra el robot.
 
