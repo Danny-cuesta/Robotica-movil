@@ -8,8 +8,8 @@ import math
 #--PARÁMETROS NECESARIOS
 
 #--Definir número máximo y mínimo de partículas para crear la nube
-N_MAX = 2000
-N_MIN = 200
+N_MAX = 400
+N_MIN = 50
 
 #--Para el ruido o un posible error o desviación
 SIGMA_GIRO = 0.02 #--> Desviación típica del ruido en cada giro
@@ -131,8 +131,19 @@ while True:
 
     #----------------------CORRECCIÓN------------------------
 
+    #--Debemos poner PESO a cada partícula en función de donde es más probable que se encuentre el robot
+    #--Convertiremos el error de cada partícula en un número que sea alto si encaja bien y bajo si encaja mal
 
-    # * DEBEMOS PONER PESO A LAS PARTÍCULAS *
+    #--Por cada partícula debemos comparar el láser real con el que mediría ella (el simulado) y sumamos las diferencias absolutas
+    for particula in range(len(particulas)): 
+
+        for rayo in laser:
+            #--Comprobar que la celda no esté ocupada
+
+
+    
+    #-----------------REMUESTREO + ajuste adaptativo--------------------
+
 
 
     #--------------ESTIMACIÓN DE LA POSICIÓN---------------------
@@ -141,6 +152,5 @@ while True:
 
     #--------------------VISUALIZACIÓN---------------------
 
-    #WebGUI.showParticles(particulas) #--> Muestra la nube de partículas en la interfaz
-
+    WebGUI.showParticles(particulas.tolist()) #--> Muestra la nube de partículas en la interfaz
 
