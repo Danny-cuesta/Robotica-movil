@@ -17,6 +17,11 @@ SIGMA_AVANCE = 0.02 #--> Desviación típica del ruido en la distancia
 
 UMBRAL_AVANCE = 0.01 #--> Distancia mínima (1 cm) que tiene que haberse movido el robot para que nos fiemos de la dirección en la que se movió
 
+#--Para la corrección con el láser
+PASO_RAYOS = 10    #--> Usamos 1 de cada 10 rayos del láser (más rápido)
+ESCALA = 0.3       #--> Cuánto penaliza el error al calcular el peso (hay que ajustarla probando)
+ERROR_MAX = 10.0   #--> Error que damos a una partícula fuera del mapa o en una pared
+
 
 #--CARGAR MAPA
 arrayMap = WebGUI.getMap('/resources/exercises/montecarlo_laser_loc/images/mapgrannyannie.png') #--> Devuelve una matriz numpy con los datos de la imagen en una matriz de 3 dimensiones  y de canales R, G, B, A
@@ -24,6 +29,13 @@ arrayMap = WebGUI.getMap('/resources/exercises/montecarlo_laser_loc/images/mapgr
 
 mapa = arrayMap[:, :, 0] #--> Cogemos todas las filas y columnas y elegimos el canal 0 (rojo)
 #--> Sabemos que 0: ocupado y 1: libre
+
+
+#--Resolución del mapa (metros que mide un píxel), deducida con mapToPose
+#  (El guión bajo significa ignorar un valor que devuelve una función y que no necesitamos usar)
+xa, ya, _ = WebGUI.mapToPose(0, 0, 0)
+xb, yb, _ = WebGUI.mapToPose(1000, 0, 0)
+RESOLUCION = np.hypot(xb - xa, yb - ya) / 1000
 
 
 
@@ -59,13 +71,83 @@ for i in range(N_MAX):
 pose_anterior = HAL.getOdom() #--> Guardar posición anterior del robot para luego poder actualizarla
 
 
+
 #_________________________________________________________________________
 
+
+
+#--FUNCIONES EXTERNAS NECESARIAS
 
 #--Función para normalizar el ángulo
 def normalizar(angulo):
     return (angulo + np.pi) % (2 * np.pi) - np.pi
         #--> Lleva un ángulo al rango [-pi, pi]
+
+
+#------------------------------------------------------------------------
+
+
+#--Función que dice si una posición del mundo (en metros) cae en una celda libre
+def celda_libre(x, y):
+
+    coords_pixel = WebGUI.poseToMap(x, y, 0) #--> Pasar de de metros a píxeles
+    col = int(round(coords_pixel[0]))
+    fila = int(round(coords_pixel[1]))
+
+    #--Fuera del mapa: no es válida
+    if fila < 0 or fila >= mapa.shape[0] or col < 0 or col >= mapa.shape[1]:
+        return False
+
+    if mapa[fila, col] == 1: #--> Está libre
+        return True
+    
+    return False
+
+
+#------------------------------------------------------------------------
+
+
+#--Función que devuelve cuántos metros recorre un rayo desde la partícula hasta chocar con algo
+#  --> Es la medida simulada de un rayo desde una partícula
+#  Necesitamos esta función porque el láser real da las distancias, y para comparar una partícula con el robot necesitamos que la partícula también tenga distancias
+def distancia_rayo(x, y, yaw, angulo_rayo, rango_max):
+
+    # - (x, y, yaw): Pose de la partícula
+    # - angulo_rayo: Ángulo de un rayo respecto al frente del robot
+    # - rango_max: Alcance máximo del láser
+
+    paso = RESOLUCION #--> (Inicialización) Metros que mide un píxel
+    r = 0.0
+
+    #--Repite mientras no haya llegado al alcance máximo del láser
+    while r < rango_max:
+
+        #--Calcular el punto del rayo a r metros
+        px = x + r * np.cos(yaw + angulo_rayo)
+        py = y + r * np.sin(yaw + angulo_rayo)
+
+        #--Pasar ese punto de metros a píxeles
+        coords_pixel = WebGUI.poseToMap(px, py, 0)
+        col = int(round(coords_pixel[0]))
+        fila = int(round(coords_pixel[1]))
+
+        #--Fuera del mapa: lo tratamos como obstáculo
+        if fila < 0 or fila >= mapa.shape[0] or col < 0 or col >= mapa.shape[1]:
+            return r
+
+        #--Celda ocupada: el rayo choca aquí
+        if mapa[fila, col] == 0:
+            return r
+
+        r += paso #--> Si la celda estaba libre, avanza un píxel y vuelve
+
+
+    #--Si el rayo NO ha chocado con nada en todo su alcance, devuelve directamente el rango máximo
+    return rango_max
+
+
+# Con esta función tendríamos LA DISTANCIA HASTA LA PARED MÁS CERCANA EN CADA DIRECCIÓN QUE ES LO QUE MEDIRÍA UN LASER COLOCADO AHÍ
+# --> POR TANTO, LA PARTÍCULA PASARÍA A TENER TAMBIÉN UNA LISTA DE DISTANCIAS DEL MISMO TIPO QUE LA DEL ROBOT, Y YA SE PUEDEN COMPARAR !!!
 
 
 #_________________________________________________________________________
@@ -129,16 +211,57 @@ while True:
     pose_anterior = pose #--> Actualizar la pose anterior
 
 
+
     #----------------------CORRECCIÓN------------------------
 
     #--Debemos poner PESO a cada partícula en función de donde es más probable que se encuentre el robot
     #--Convertiremos el error de cada partícula en un número que sea alto si encaja bien y bajo si encaja mal
 
+    #--Preparar el láser real (una sola vez por iteración, es el mismo para todas las partículas
+    RANGO_MAX = laser.maxRange #--> El alcance máximo del láser
+
+    n_rayos = len(laser.values) #--> Cuántos rayos tiene el láser
+
+    angulos_todos = laser.minAngle + np.arange(n_rayos) * (laser.maxAngle - laser.minAngle) / (n_rayos - 1)
+    #--> Ángulo de todos los rayos, repartido uniformemente entre el ángulo mínimo y el máximo del láser
+
+    angulos_rayos = angulos_todos[::PASO_RAYOS] #--> Ángulo de cada rayo que usamos, con [::PASO_RAYOS] NOS QUEDAMOS UN 1 DE CADA 10
+
+    distancias_reales = np.minimum(np.array(laser.values[::PASO_RAYOS]), RANGO_MAX) #--> Lo que mide el robot en esos rayos
+    # --> Con np.minimum limitamos cualquier lectura al rango máximo, por si llega algún valor infinito
+
+
+    errores = np.zeros(len(particulas)) #--> Array de errores
+
     #--Por cada partícula debemos comparar el láser real con el que mediría ella (el simulado) y sumamos las diferencias absolutas
     for particula in range(len(particulas)): 
 
-        for rayo in laser:
-            #--Comprobar que la celda no esté ocupada
+        x, y, yaw = particulas[particula] #--> Pose de cada partícula
+
+        #--Comprobar si la celda actual donde está la partícula está ocupada
+        if not celda_libre(x, y):
+            errores[particula] = ERROR_MAX #--> Damos a esa parícula el error por defecto de la celda ocupada
+            continue
+
+        #--Láser simulado de esa partícula: una distancia por cada rayo
+        #--Creamos la lista de distancias que mediría esa partícula
+        simuladas = np.zeros(len(angulos_rayos))
+
+        #--Por cada ángulo de cada rayo vamos rellenando el array de las distancias simuladas de cada partícula
+        for k in range(len(angulos_rayos)):
+            simuladas[k] = distancia_rayo(x, y, yaw, angulos_rayos[k], RANGO_MAX)
+
+        #--Rellenamos el array de errores de cada partícula
+        #  --> DIFERENCIA absoluta media entre REAL y SIMULADO
+        errores[particula] = np.mean(np.abs(distancias_reales - simuladas))
+        #--> np.mean(np.abs(...)): es la diferencia media por rayo, en metros
+
+     
+    #--CONVERTIR LOS ERRORES PESOS (error bajo = peso alto) y normalizar
+    pesos = np.exp(-(errores - errores.min()) / ESCALA)
+    #--> Restar el mínimo evita que todos los pesos salgan 0 si todos los errores son grandes. Después se normalizan para que sumen 1
+    #--> np.exp() calcula la función exponencial de todos los elementos del arreglo
+    pesos = pesos / np.sum(pesos)
 
 
     
@@ -153,4 +276,5 @@ while True:
     #--------------------VISUALIZACIÓN---------------------
 
     WebGUI.showParticles(particulas.tolist()) #--> Muestra la nube de partículas en la interfaz
+
 
