@@ -74,7 +74,8 @@ Simplemente añadimos el comando necesario para que se pueda ver la nube de part
 
 ## PROBLEMAS ENCONTRADOS
 
-He tenido problemas en todo momento con la visualización y la velocidad de las partículas ya que se salen del mapa y avanzan de forma irregular o con mucho lag.
+He tenido problemas en todo momento con la visualización y la velocidad de las partículas ya que se salen del mapa y avanzan de forma irregular o con mucho lag.  
+Resolví más o menos el problema del lag bajando el número máximo de partículas y haciendo algunos ajustes con parámetros.
 
 
 ## VIDEOS
