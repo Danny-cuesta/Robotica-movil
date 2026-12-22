@@ -19,6 +19,11 @@ SIGMA_AVANCE = 0.02 #--> Desviación típica del ruido en la distancia
 SIGMA_POS_REMUESTREO = 0.05   #--> Ruido en x e y (metros) que se añade a las copias
 SIGMA_ANG_REMUESTREO = 0.03   #--> Ruido en el ángulo (radianes) que se añade a las copias
 
+#--Para la parte adaptativa
+DIM_POS = 0.5 #--> Dimensiones de la posición en metros (0,5 m × 0,5 m)
+DIM_ANG = np.radians(30) #--> (rad) La vuelta completa se divide en 12 porciones
+POR_CASILLA = 20 #--> Por cada casilla distinta que ocupa la nube, pedimos 20 partículas
+
 
 UMBRAL_AVANCE = 0.01 #--> Distancia mínima (1 cm) que tiene que haberse movido el robot para que nos fiemos de la dirección en la que se movió
 
@@ -270,23 +275,21 @@ while True:
     pesos = pesos / np.sum(pesos)
 
 
-    
-    #-----------------REMUESTREO + ajuste adaptativo--------------------
+
+    #-------------------REMUESTREO + parte adaptativa-----------------------
 
     n_particulas = len(particulas) #--> Número de partículas que hay ahora mismo
 
-    elegir = np.zeros(n_particulas) #--> Array con un valor por cada hueco de la nube nueva, y cada valor se usa para elegir qué partícula de la nube actual ocupa ese hueco (para llenar la nube nueva)
-
-    nubeNueva = np.zeros((n_particulas, 3)) #--> Matriz que representa la NUBE donde GUARDAMOS LOS ÍNDICES DE LAS PARTÍCULAS (con x, y, angle) QUE ENTRARÁN EN LA NUBE NUEVA EN FUNCIÓN DE SI TIENEN PESO ALTO (alta probabilidad)
+    elegir = np.zeros(N_MAX) #--> Array con un valor por cada hueco de la nube nueva, y cada valor se usa para elegir qué partícula de la nube actual ocupa ese hueco (para llenar la nube nueva)
 
     elegidas = [] #--> Lista de partículas elegidas
 
     #--Definiremos un número aleatorio entre 0 y 1 para que el resultado dependa de los pesos y no de una posición fija de las partículas
-    salida = np.random.normal(0, 1)
+    salida = np.random.uniform(0, 1)
 
     #--Recorrer las partículas que tenemos ahora
-    for k in range(n_particulas):
-        elegir[k] = (k + salida) / n_particulas  #--> n puntos a la misma distancia
+    for k in range(N_MAX):
+        elegir[k] = (k + salida) / N_MAX  #--> n puntos a la misma distancia
 
     #--Calculamos la acumulación del peso de las partículas
     acumulado = np.cumsum(pesos) #--> Devuelve un nuevo array donde cada posición guarda la suma de todos los elementos anteriores más el actual 
@@ -301,29 +304,82 @@ while True:
                 break
 
 
-    #--Recorrer las partículas para convertir esos índices en partículas de verdad
-    for i in (n_particulas):
+    #--PARTE ADAPTATIVA
 
-        j = elegidas[i] #--> #--> Índice de la partícula antigua que ocupa el hueco i
+    casillas_vistas = set() #--> Para guardar solo las casillas nuevas
+    recogidas = [] #--> Para guardar todas incluso las repetidas
+
+
+    np.random.shuffle(elegidas) #--> Barajar las partículas elegidas y que sean aleatorias
+
+    for i in elegidas:
+        x, y, angle = particulas[i]
+
+        #--En qué casilla cae esta partícula
+        casilla = (int(np.floor(x / DIM_POS)),
+                   int(np.floor(y / DIM_POS)),
+                   int(np.floor(angle / DIM_ANG)))
+
+        #--Guardamos la cailla de esa partícula y su índice
+        casillas_vistas.add(casilla)
+        recogidas.append(i)
+
+        #--Cuántas partículas hacen falta de momento
+        necesarias = max(N_MIN, len(casillas_vistas) * POR_CASILLA)
+
+        #--Si el número de partículas supera al de las necesarias es que se a no hace falta coger más, nos salimos del bucle
+        if len(recogidas) >= necesarias:
+            break
+
+
+    nubeNueva = np.zeros((len(recogidas), 3)) #--> Matriz que representa la NUBE donde GUARDAMOS LOS ÍNDICES DE LAS PARTÍCULAS (con x, y, angle) QUE ENTRARÁN EN LA NUBE NUEVA EN FUNCIÓN DE SI TIENEN PESO ALTO (alta probabilidad)
+
+
+    #--Recorrer las partículas para convertir esos índices en partículas de verdad
+    for i in range(len(recogidas)):
+
+        j = recogidas[i] #--> Índice de la partícula antigua que ocupa el hueco j
+        #--> Se usan las recogidas (repetidas) porque si una partícula tiene mucho peso, la ruleta la elige varias veces, y así la nube se concentra en las zonas probables
 
         #--Definir cada coordenada y el ángulo, montar (x, y, angle) para cada partícula
         #--Le añadimos a nuestras partículas originales un ruido de remuestreo
-        nubeNueva[i, 0] = particulas[i, 0] + np.random.normal(0, SIGMA_POS_REMUESTREO)
+        nubeNueva[i, 0] = particulas[j, 0] + np.random.normal(0, SIGMA_POS_REMUESTREO)
 
-        nubeNueva[i, 1] = particulas[i, 1] + np.random.normal(0, SIGMA_POS_REMUESTREO)
+        nubeNueva[i, 1] = particulas[j, 1] + np.random.normal(0, SIGMA_POS_REMUESTREO)
 
-        nubeNueva[i, 2] = normalizar(particulas[i, 2] + np.random.normal(0, SIGMA_ANG_REMUESTREO))
+        nubeNueva[i, 2] = normalizar(particulas[j, 2] + np.random.normal(0, SIGMA_ANG_REMUESTREO))
 
 
     particulas = nubeNueva #--> Actualizamos la lista antigua de partículas a la nueva
 
 
+
     #--------------ESTIMACIÓN DE LA POSICIÓN---------------------
 
+    mejor = particulas[np.argmax(pesos)] #--> Coger la partícula de mayor pesos
+
+    #--Distancia y diferencia de ángulo de todas respecto a la mejor
+    distancias = np.hypot(particulas[:, 0] - mejor[0], particulas[:, 1] - mejor[1])
+    dif_angulos = np.abs(normalizar(particulas[:, 2] - mejor[2]))
+
+    #--Vecinas: las que están cerca y miran parecido (incluye la mejor)
+    vecinas = (distancias < 0.5) & (dif_angulos < np.radians(30))
+
+    w = pesos[vecinas] / np.sum(pesos[vecinas])
+
+
+    #--Definir coordeandas y ángulo de la pose estimada del robot
+
+    x_est = np.sum(w * particulas[vecinas, 0])
+    y_est = np.sum(w * particulas[vecinas, 1])
+
+    #--El ángulo se promedia con senos y cosenos
+    ang_est = np.arctan2(np.sum(w * np.sin(particulas[vecinas, 2])),
+                         np.sum(w * np.cos(particulas[vecinas, 2])))
 
 
     #--------------------VISUALIZACIÓN---------------------
 
     WebGUI.showParticles(particulas.tolist()) #--> Muestra la nube de partículas en la interfaz
 
-
+   
