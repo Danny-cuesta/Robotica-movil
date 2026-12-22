@@ -23,13 +23,23 @@ Observamos que si la nube de partículas se concentra en una zona en concreto, e
 
 ### • FUERA DEL BUCLE PRINCIPAL ...
 
-**Cargar el mapa e inicialización de partículas** (crear una nube inicial de partículas, una hipótesis antes de usar ningún sensor).  
+Aparte de las constantes, debemos **cargar el mapa e inicializar las partículas** (crear una nube inicial de partículas, una hipótesis antes de usar ningún sensor).  
 Cada pixel en el mapa tiene un valor en función de si la casilla está ocupada o no (0 - 1, siendo 0 una casilla ocupada, y 1 una libre). 
 
 Para crear la nube inicial de partículas (por ejemplo de 400 para empezar), debemos llenar una matriz 400X3, donde esas 3 columnas representan las coordenadas de la casilla (libre) y el ángulo, la dirección hacia la que apunta el robot --> **(x, y, angle)**.  
 También debemos pasar las coordenadas de cada casilla de pixel a metros. 
 
-Por otro lado, guardaremos la posición inicial del robot, la anterior para actualizarla más tarde (necesario para la odometría).
+Por otro lado, guardaremos la posición inicial del robot, la anterior para actualizarla más tarde (necesario para la odometría) y definiremos la resulución.
+
+Respecto a las funciones externas, usamos cuatro principales:
+
+**--> Para NORMALIZAR EL ÁNGULO.**
+
+**--> Para calcular si una posición del mapa es una CELDA LIBRE.**
+
+**--> Para calcular la DISTANCIA que recorre un RAYO desde la partícula hasta chocar con algo.**
+
+**--> Para MOVER EL COCHE** (utilizaremos una máquina de estados como en la práctica 1).
 
 
 ### • DENTRO DEL BUCLE PRINCIPAL ...
