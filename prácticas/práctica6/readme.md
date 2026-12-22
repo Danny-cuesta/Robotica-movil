@@ -73,12 +73,18 @@ Simplemente añadimos el comando necesario para que se pueda ver la nube de part
 
 
 ## PROBLEMAS ENCONTRADOS
+(Los vídeos están grabados y editados a cámara rápida para mejorar su visualización).
 
 He tenido problemas en todo momento con la visualización y la velocidad de las partículas ya que se salen del mapa y avanzan de forma irregular o con mucho lag.  
 Resolví más o menos el problema del lag bajando el número máximo de partículas y haciendo algunos ajustes con parámetros.
 
 https://github.com/user-attachments/assets/73cfae48-bf21-44ea-adfa-d002e0e7cc17
 
+observamos que la nube de partículas tiene mucho lag y no consigue concentrar en condiciones el robot, aunque a veces se posiciona sobre él.
+
 
 ## VIDEOS
 
+https://github.com/user-attachments/assets/893190f9-6563-41b8-b527-740759a97723
+
+En este vídeo hemos conseguido mejorar bastante el lag y trata de estimar la posición del coche, aunque no lo consigue con exactitud, pero se aproxima a él.
