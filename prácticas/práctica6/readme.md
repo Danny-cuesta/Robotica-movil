@@ -94,3 +94,5 @@ En este vídeo hemos conseguido mejorar bastante el lag y trata de estimar la po
 
 https://github.com/user-attachments/assets/42a50b45-2a41-4aa9-aeb2-86d4ffc1ccaf
 
+Un conjunto pequeño de partículas de la nube trata de seguir al coche o posicionarse en él, pero la nube entera no llega a concentrarse.
+
