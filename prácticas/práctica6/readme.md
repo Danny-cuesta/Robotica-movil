@@ -82,7 +82,7 @@ https://github.com/user-attachments/assets/73cfae48-bf21-44ea-adfa-d002e0e7cc17
 
 observamos que la nube de partículas tiene mucho lag y no consigue concentrar en condiciones el robot, aunque a veces se posiciona sobre él.
 
-Por otor lado, también tras pasado un periodo de tiempo me salta un warning y la nube de partículas se acumula en un punto aleatorio de la habitación.
+Por otro lado, también tras pasado un periodo de tiempo me salta un warning y la nube de partículas se acumula en un punto aleatorio de la habitación, pero no sé como arreglarlo.
 
 
 ## VIDEOS
