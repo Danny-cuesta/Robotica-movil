@@ -74,6 +74,8 @@ Simplemente añadimos el comando necesario para que se pueda ver la nube de part
 
 ## PROBLEMAS ENCONTRADOS
 
+He tenido problemas en todo momento con la visualización de las partículas ya que se salen del mapa.
+
 
 ## VIDEOS
 
