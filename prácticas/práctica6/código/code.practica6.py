@@ -11,9 +11,14 @@ import math
 N_MAX = 400
 N_MIN = 50
 
-#--Para el ruido o un posible error o desviación
+#--Para el ruido o un posible error o DESVIACIÓN
 SIGMA_GIRO = 0.02 #--> Desviación típica del ruido en cada giro
 SIGMA_AVANCE = 0.02 #--> Desviación típica del ruido en la distancia
+
+#--Para el REMUESTREO
+SIGMA_POS_REMUESTREO = 0.05   #--> Ruido en x e y (metros) que se añade a las copias
+SIGMA_ANG_REMUESTREO = 0.03   #--> Ruido en el ángulo (radianes) que se añade a las copias
+
 
 UMBRAL_AVANCE = 0.01 #--> Distancia mínima (1 cm) que tiene que haberse movido el robot para que nos fiemos de la dirección en la que se movió
 
@@ -21,6 +26,7 @@ UMBRAL_AVANCE = 0.01 #--> Distancia mínima (1 cm) que tiene que haberse movido 
 PASO_RAYOS = 10    #--> Usamos 1 de cada 10 rayos del láser (más rápido)
 ESCALA = 0.3       #--> Cuánto penaliza el error al calcular el peso (hay que ajustarla probando)
 ERROR_MAX = 10.0   #--> Error que damos a una partícula fuera del mapa o en una pared
+
 
 
 #--CARGAR MAPA
@@ -267,6 +273,49 @@ while True:
     
     #-----------------REMUESTREO + ajuste adaptativo--------------------
 
+    n_particulas = len(particulas) #--> Número de partículas que hay ahora mismo
+
+    elegir = np.zeros(n_particulas) #--> Array con un valor por cada hueco de la nube nueva, y cada valor se usa para elegir qué partícula de la nube actual ocupa ese hueco (para llenar la nube nueva)
+
+    nubeNueva = np.zeros((n_particulas, 3)) #--> Matriz que representa la NUBE donde GUARDAMOS LOS ÍNDICES DE LAS PARTÍCULAS (con x, y, angle) QUE ENTRARÁN EN LA NUBE NUEVA EN FUNCIÓN DE SI TIENEN PESO ALTO (alta probabilidad)
+
+    elegidas = [] #--> Lista de partículas elegidas
+
+    #--Definiremos un número aleatorio entre 0 y 1 para que el resultado dependa de los pesos y no de una posición fija de las partículas
+    salida = np.random.normal(0, 1)
+
+    #--Recorrer las partículas que tenemos ahora
+    for k in range(n_particulas):
+        elegir[k] = (k + salida) / n_particulas  #--> n puntos a la misma distancia
+
+    #--Calculamos la acumulación del peso de las partículas
+    acumulado = np.cumsum(pesos) #--> Devuelve un nuevo array donde cada posición guarda la suma de todos los elementos anteriores más el actual 
+    acumulado[-1] = 1.0 #--> Evita que el redondeo deje fuera a la última marca
+
+    #--Recorremos las partículas escogidas en la nueva nube
+    for punto in elegir:
+        for k in range(n_particulas):
+            #--Si el valor de esa partícula es mayor que el del punto es que tiene probabilidad más alta, es una elegida
+            if acumulado[k] >= punto:
+                elegidas.append(k) #--> Forma parte de la nueva nube
+                break
+
+
+    #--Recorrer las partículas para convertir esos índices en partículas de verdad
+    for i in (n_particulas):
+
+        j = elegidas[i] #--> #--> Índice de la partícula antigua que ocupa el hueco i
+
+        #--Definir cada coordenada y el ángulo, montar (x, y, angle) para cada partícula
+        #--Le añadimos a nuestras partículas originales un ruido de remuestreo
+        nubeNueva[i, 0] = particulas[i, 0] + np.random.normal(0, SIGMA_POS_REMUESTREO)
+
+        nubeNueva[i, 1] = particulas[i, 1] + np.random.normal(0, SIGMA_POS_REMUESTREO)
+
+        nubeNueva[i, 2] = normalizar(particulas[i, 2] + np.random.normal(0, SIGMA_ANG_REMUESTREO))
+
+
+    particulas = nubeNueva #--> Actualizamos la lista antigua de partículas a la nueva
 
 
     #--------------ESTIMACIÓN DE LA POSICIÓN---------------------
