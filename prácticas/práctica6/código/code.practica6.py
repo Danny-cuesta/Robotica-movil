@@ -3,6 +3,7 @@ import HAL
 import Frequency
 import numpy as np
 import math
+import time
 
 
 #--PARÁMETROS NECESARIOS
@@ -31,6 +32,14 @@ UMBRAL_AVANCE = 0.01 #--> Distancia mínima (1 cm) que tiene que haberse movido 
 PASO_RAYOS = 10    #--> Usamos 1 de cada 10 rayos del láser (más rápido)
 ESCALA = 0.3       #--> Cuánto penaliza el error al calcular el peso (hay que ajustarla probando)
 ERROR_MAX = 10.0   #--> Error que damos a una partícula fuera del mapa o en una pared
+
+
+#--Para el movimiento del robot
+
+velocity = 0.5 #--> Velocidad lineal/angular del robot
+MAX_DISTANCE = 0.45 #--> Distancia límite a la que el robot se puede acercar a un obstáculo
+estado = "RECTO" #--> Para gestionar el movimiento del robot por estados (movimientos)
+obstaculo = False #--> Para comprobar si el robot está muy cerca del obstáculo
 
 
 
@@ -127,7 +136,7 @@ def distancia_rayo(x, y, yaw, angulo_rayo, rango_max):
     # - angulo_rayo: Ángulo de un rayo respecto al frente del robot
     # - rango_max: Alcance máximo del láser
 
-    paso = RESOLUCION #--> (Inicialización) Metros que mide un píxel
+    paso = RESOLUCION * 5 #--> (Inicialización) Metros que mide un píxel
     r = 0.0
 
     #--Repite mientras no haya llegado al alcance máximo del láser
@@ -161,7 +170,81 @@ def distancia_rayo(x, y, yaw, angulo_rayo, rango_max):
 # --> POR TANTO, LA PARTÍCULA PASARÍA A TENER TAMBIÉN UNA LISTA DE DISTANCIAS DEL MISMO TIPO QUE LA DEL ROBOT, Y YA SE PUEDEN COMPARAR !!!
 
 
+#------------------------------------------------------------------------
+
+
+#--Función para mover el robot
+#--* Utilizar código de la práctica 1 para moverlo aleatoriamente * 
+def mover(laser):
+    global estado, inicio, sentido, duracion, obstaculo
+
+    #--Nos aseguramos de que todos los láseres estén activos
+    #  Si hay alguno no activo, se pasará a la siguiente iteración del bucle
+    if len(laser.values) != 180:
+        return
+
+
+    HAL.setV(velocity) #--> Ir recto al principio
+
+
+    #--Comprobar si cada laser sobrepasa el límite de distancia
+    for l in laser.values:
+        if l <= MAX_DISTANCE:
+            obstaculo = True #--> El robot está a punto de colisionar
+            break
+
+    
+    #--MÁQUINA DE ESTADOS, MOVIMIENTOS DEL ROBOT
+    if estado == "RECTO": #--> Ir RECTO
+
+        inicio = time.time()
+        #--El robot debe mantenerse en ese movimiento 2 segundos
+        while time.time() - inicio < 2:
+            HAL.setV(velocity)
+            if obstaculo == True: #--> Cada vez que se detecte un obstáculo se activará la máquina de estados
+                estado = "RETROCEDER"
+                obstaculo = False #--> Reset de la variable
+                break #--> Se sale del bucle para cambiar de movimiento
+
+
+    if estado == "RETROCEDER": #--> RETROCEDER
+
+        #--> En este estado no validaremos if obstaculo == True ya que los láseres se encuentran únicamente en la parte delantera del robot
+
+        inicio = time.time()
+        #--El robot debe mantenerse en ese movimiento 1 segundos
+        while time.time() - inicio < 1:
+            HAL.setV(-velocity)
+        estado = "DERRECHA"
+
+
+    if estado == "DERRECHA": #--> Girar a la DERRECHA
+        
+        inicio = time.time()
+        #--El robot debe mantenerse en ese movimiento 2 segundos
+        while time.time() - inicio < 2:
+            HAL.setW(velocity)
+            if obstaculo == True: #--> Cada vez que se detecte un obstáculo se activará la máquina de estados
+                estado = "IZQUIERDA"
+                obstaculo = False #--> Reset de la variable
+                break #--> Se sale del bucle para cambiar de movimiento
+
+
+    if estado == "IZQUIERDA": #--> Girar a la IZQUIERDA
+
+        inicio = time.time()
+        #--El robot debe mantenerse en ese movimiento 2 segundos
+        while time.time() - inicio < 2:
+            HAL.setW(-velocity)
+            if obstaculo == True: #--> Cada vez que se detecte un obstáculo se activará la máquina de estados
+                estado = "RECTO"
+                obstaculo = False #--> Reset de la variable
+                break #--> Se sale del bucle para cambiar de movimiento
+
+
+
 #_________________________________________________________________________
+
 
 
 
@@ -275,6 +358,30 @@ while True:
     pesos = pesos / np.sum(pesos)
 
 
+    #--------------ESTIMACIÓN DE LA POSICIÓN---------------------
+
+    mejor = particulas[np.argmax(pesos)] #--> Coger la partícula de mayor pesos
+
+    #--Distancia y diferencia de ángulo de todas respecto a la mejor
+    distancias = np.hypot(particulas[:, 0] - mejor[0], particulas[:, 1] - mejor[1])
+    dif_angulos = np.abs(normalizar(particulas[:, 2] - mejor[2]))
+
+    #--Vecinas: las que están cerca y miran parecido (incluye la mejor)
+    vecinas = (distancias < 0.5) & (dif_angulos < np.radians(30))
+
+    w = pesos[vecinas] / np.sum(pesos[vecinas])
+
+
+    #--Definir coordeandas y ángulo de la pose estimada del robot
+
+    x_est = np.sum(w * particulas[vecinas, 0])
+    y_est = np.sum(w * particulas[vecinas, 1])
+
+    #--El ángulo se promedia con senos y cosenos
+    ang_est = np.arctan2(np.sum(w * np.sin(particulas[vecinas, 2])),
+                         np.sum(w * np.cos(particulas[vecinas, 2])))
+
+
 
     #-------------------REMUESTREO + parte adaptativa-----------------------
 
@@ -353,33 +460,15 @@ while True:
     particulas = nubeNueva #--> Actualizamos la lista antigua de partículas a la nueva
 
 
-
-    #--------------ESTIMACIÓN DE LA POSICIÓN---------------------
-
-    mejor = particulas[np.argmax(pesos)] #--> Coger la partícula de mayor pesos
-
-    #--Distancia y diferencia de ángulo de todas respecto a la mejor
-    distancias = np.hypot(particulas[:, 0] - mejor[0], particulas[:, 1] - mejor[1])
-    dif_angulos = np.abs(normalizar(particulas[:, 2] - mejor[2]))
-
-    #--Vecinas: las que están cerca y miran parecido (incluye la mejor)
-    vecinas = (distancias < 0.5) & (dif_angulos < np.radians(30))
-
-    w = pesos[vecinas] / np.sum(pesos[vecinas])
-
-
-    #--Definir coordeandas y ángulo de la pose estimada del robot
-
-    x_est = np.sum(w * particulas[vecinas, 0])
-    y_est = np.sum(w * particulas[vecinas, 1])
-
-    #--El ángulo se promedia con senos y cosenos
-    ang_est = np.arctan2(np.sum(w * np.sin(particulas[vecinas, 2])),
-                         np.sum(w * np.cos(particulas[vecinas, 2])))
-
-
     #--------------------VISUALIZACIÓN---------------------
 
     WebGUI.showParticles(particulas.tolist()) #--> Muestra la nube de partículas en la interfaz
 
+
    
+   #-------------------MOVIMIENTO DEL ROBOT----------------------
+
+    mover(laser) #--> Llamar a función correspondiente con los datos del laser del robot
+
+
+
