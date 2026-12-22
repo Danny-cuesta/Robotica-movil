@@ -31,7 +31,7 @@ También debemos pasar las coordenadas de cada casilla de pixel a metros.
 
 Por otro lado, guardaremos la posición inicial del robot, la anterior para actualizarla más tarde (necesario para la odometría) y definiremos la resulución.
 
-Respecto a las funciones externas, usamos cuatro principales:
+Respecto a las FUNCIONES EXTERNAS, usamos cuatro principales:
 
 **--> Para NORMALIZAR EL ÁNGULO.**
 
