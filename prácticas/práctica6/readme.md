@@ -87,4 +87,4 @@ observamos que la nube de partículas tiene mucho lag y no consigue concentrar e
 
 https://github.com/user-attachments/assets/893190f9-6563-41b8-b527-740759a97723
 
-En este vídeo hemos conseguido mejorar bastante el lag y trata de estimar la posición del coche, aunque no lo consigue con exactitud, pero se aproxima a él.
+En este vídeo hemos conseguido mejorar bastante el lag y trata de estimar la posición del coche, aunque no lo consigue con exactitud, pero se aproxima a él en ocasiones.
