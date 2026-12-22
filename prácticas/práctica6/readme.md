@@ -61,7 +61,7 @@ Debemos ponerle **PESO a cada partícula en función de donde es más probable q
 
 Con los pesos ya calculados, generamos un conjunto nuevo de partículas escogiendo las antiguas en proporción a su peso, y a cada copia le añadimos un poco de ruido para que no queden idénticas.
 
-Depués, en la **parte adaptativa**, decidimos cuántas partículas conservar según la incertidumbre: muchas al principio y menos cuando la nube ya se ha concentrado, siempre entre N_MIN y N_MAX.
+Después, en la **parte adaptativa**, decidimos cuántas partículas conservar según la incertidumbre: necesitamos tener más partículas al principio, cuando la nube esté dispersa (porque así hay más probabilidades de encontrar antes al robot) y menos partículas cuando esté concentrada (porque ya lo hemos encontrado), siempre entre N_MIN y N_MAX.
 
 ### 5- ESTIMACIÓN DE LA POSICIÓN
 
