@@ -76,7 +76,7 @@ Simplemente añadimos el comando necesario para que se pueda ver la nube de part
 (Los vídeos están grabados y editados a cámara rápida para mejorar su visualización).
 
 He tenido problemas en todo momento con la visualización y la velocidad de las partículas ya que se salen del mapa y avanzan de forma irregular o con mucho lag.  
-Resolví más o menos el problema del lag bajando el número máximo de partículas y haciendo algunos ajustes con parámetros.
+Resolví más o menos el problema del lag haciendo algunos ajustes con los parámetros.
 
 https://github.com/user-attachments/assets/73cfae48-bf21-44ea-adfa-d002e0e7cc17
 
